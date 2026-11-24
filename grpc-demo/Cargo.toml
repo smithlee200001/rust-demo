@@ -1,0 +1,16 @@
+[package]
+name = "grpc-demo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+hyper-util = { version = "0.1", features = ["tokio"] }
+prost = "0.13"
+tokio = { version = "1.40", features = ["macros", "rt-multi-thread", "net", "sync", "time", "io-util"] }
+tokio-stream = { version = "0.1", features = ["net"] }
+tonic = "0.12"
+tower = { version = "0.4", features = ["util"] }
+
+[build-dependencies]
+protoc-bin-vendored = "3.1"
+tonic-build = "0.12"

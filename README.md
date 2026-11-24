@@ -11,6 +11,7 @@ rust-demo/
 ├── .gitignore             # 通用 Git 忽略规则
 ├── LICENSE                # MIT 许可证
 ├── docs-demo/             # 项目文档组织示例
+├── grpc-demo/             # gRPC 四种通信模式案例（tonic + prost），包含独立的 README 和 Cargo 工程
 ├── http-sse/              # HTTP/SSE 实时推送案例，包含独立的 README 和 Cargo 工程
 ├── log-demo/              # 日志用法案例，包含独立的 README 和 Cargo 工程
 ├── multi-processing/      # 多进程通信案例，包含独立的 README 和 Cargo 工程
@@ -28,6 +29,7 @@ AI 编码助手的统一协作要求见 [AGENTS.md](./AGENTS.md)。
 | 案例 | 主题 |
 | --- | --- |
 | [docs-demo](./docs-demo/README.md) | 项目文档分层、AI 协作入口与生命周期管理 |
+| [grpc-demo](./grpc-demo/README.md) | 基于 `tonic` 与 `prost` 的 gRPC 四种通信模式（Unary、服务端流、客户端流、双向流） |
 | [http-sse](./http-sse/README.md) | HTTP/SSE 实时指标推送与模拟流式对话 |
 | [log-demo](./log-demo/README.md) | 日志级别、结构化字段、自定义日志记录器与子进程输出接管 |
 | [multi-processing](./multi-processing/README.md) | 多进程与进程间通信（IPC） |
