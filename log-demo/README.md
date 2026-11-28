@@ -12,6 +12,7 @@ log-demo/
 ├── Cargo.toml
 ├── Cargo.lock
 ├── tests/file_cli.rs      # 文件模式和子进程端到端测试
+├── tests/file_log.rs      # FileLog 公开接口的落盘与解密测试
 └── src/
     ├── main.rs            # 自定义日志记录器与各类日志示例
     ├── child_process.rs   # 子进程 stdout/stderr 并发接管与日志路由
