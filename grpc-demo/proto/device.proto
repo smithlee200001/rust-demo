@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+package device.v1;
+
+// 设备工作状态枚举，避免使用裸字符串表达有限状态集合。
+enum DeviceStatus {
+  DEVICE_STATUS_UNSPECIFIED = 0;
+  DEVICE_STATUS_ONLINE = 1;
+  DEVICE_STATUS_DEGRADED = 2;
+  DEVICE_STATUS_MAINTENANCE = 3;
+}
+
+// 设备遥测与命令交互服务，涵盖四种 gRPC 通信模式。
+service DeviceService {
+  // 1. Unary RPC：查询单个设备的当前状态快照。
+  rpc GetDevice (GetDeviceRequest) returns (DeviceSnapshot);
+
+  // 2. Server Streaming RPC：按指定采样次数流式订阅设备指标。
+  rpc SubscribeMetrics (SubscribeMetricsRequest) returns (stream MetricPoint);
+
+  // 3. Client Streaming RPC：客户端流式上传多条温度读数，服务端汇总统计。
+  rpc UploadReadings (stream ReadingPoint) returns (ReadingSummary);
+
+  // 4. Bidirectional Streaming RPC：双向流实时发送控制指令并接收执行回执。
+  rpc CommandChannel (stream ControlCommand) returns (stream CommandAck);
+}
+
+message GetDeviceRequest {
+  string device_id = 1;
+}
+
+message DeviceSnapshot {
+  string device_id = 1;
+  string model_name = 2;
+  DeviceStatus status = 3;
+  int32 temperature_celsius = 4;
+}
+
+message SubscribeMetricsRequest {
+  string device_id = 1;
+  uint32 sample_count = 2;
+  uint32 interval_ms = 3;
+}
+
+message MetricPoint {
+  string device_id = 1;
+  uint32 sequence = 2;
+  int32 cpu_usage_percent = 3;
+  int32 temperature_celsius = 4;
+}
+
+message ReadingPoint {
+  string device_id = 1;
+  uint32 sequence = 2;
+  int32 temperature_celsius = 3;
+}
+
+message ReadingSummary {
+  string device_id = 1;
+  uint32 accepted_count = 2;
+  int32 min_celsius = 3;
+  int32 max_celsius = 4;
+  int32 average_celsius = 5;
+}
+
+message ControlCommand {
+  string command_id = 1;
+  string device_id = 2;
+  string action = 3;
+}
+
+message CommandAck {
+  string command_id = 1;
+  string device_id = 2;
+  bool accepted = 3;
+  string detail_message = 4;
+}
