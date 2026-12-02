@@ -17,7 +17,8 @@ rust-demo/
 ├── multi-processing/      # 多进程通信案例，包含独立的 README 和 Cargo 工程
 ├── register-tools-demo/         # 工具注册与统一管理案例，包含独立的 README 和 Cargo 工程
 ├── serde-demo/            # Serde 枚举与字符串互转案例，包含独立的 README 和 Cargo 工程
-└── sysinfo-demo/          # 跨平台系统信息采集案例，包含独立的 README 和 Cargo 工程
+├── sysinfo-demo/          # 跨平台系统信息采集案例，包含独立的 README 和 Cargo 工程
+└── tokio-signal-demo/     # Tokio 系统信号监听与两阶段关闭案例
 ```
 
 每个案例目录维护自己的 README，具体介绍、环境要求及使用方式见对应目录的文档。当前仓库根目录没有 Cargo workspace 配置，Rust 代码案例作为独立 Cargo 工程管理；文档类案例单独组织，不要求包含 Cargo 工程。
@@ -36,6 +37,7 @@ AI 编码助手的统一协作要求见 [AGENTS.md](./AGENTS.md)。
 | [register-tools-demo](./register-tools-demo/README.md) | 工具接口、分组注册、只读注册中心与异步调用 |
 | [serde-demo](./serde-demo/README.md) | 使用 Serde 将枚举转换为字符串及反序列化 |
 | [sysinfo-demo](./sysinfo-demo/README.md) | 跨平台 CPU、内存与操作系统版本采集（`sysinfo`） |
+| [tokio-signal-demo](./tokio-signal-demo/README.md) | 使用 `tokio::signal` 接收 Ctrl+C、Unix 信号及 Windows 控制台事件，并在清理期间响应后续通知 |
 
 新增案例时，在根目录下创建对应的主题目录，并在此索引中添加文档入口。
 
