@@ -29,7 +29,7 @@ jobs:
       # 一个案例失败时仍完成其他案例，便于一次查看所有检查结果。
       fail-fast: false
       matrix:
-        demo: [http-sse, log-demo, multi-processing, serde-demo, sysinfo-demo]
+        demo: [http-sse, log-demo, multi-processing-demo, serde-demo, sysinfo-demo]
         runner: [ubuntu-latest]
         # 仅日志案例增加原生平台验证，其他案例保留现有 Linux 检查。
         include:

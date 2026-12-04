@@ -1,4 +1,4 @@
-# multi-processing：多进程通信
+# multi-processing-demo：多进程通信
 
 [返回项目总览](../README.md)
 
@@ -9,7 +9,7 @@
 ## 目录结构
 
 ```text
-multi-processing/
+multi-processing-demo/
 ├── README.md
 ├── Cargo.toml
 ├── Cargo.lock
@@ -26,7 +26,7 @@ multi-processing/
 
 ## 运行交互式示例
 
-在 `multi-processing` 目录下执行：
+在 `multi-processing-demo` 目录下执行：
 
 ```bash
 cargo run
@@ -52,7 +52,7 @@ IPC、解码和参数错误通过英文错误信息报告。基准测试提前�
 
 ## 运行性能对比
 
-在 `multi-processing` 目录下执行：
+在 `multi-processing-demo` 目录下执行：
 
 ```bash
 cargo run --release -- --bench
@@ -73,7 +73,7 @@ cargo run --release -- --bench
 
 ## 格式化与检查
 
-在 `multi-processing` 目录下执行：
+在 `multi-processing-demo` 目录下执行：
 
 ```bash
 cargo fmt
