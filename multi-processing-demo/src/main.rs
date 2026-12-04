@@ -162,7 +162,17 @@ fn run() -> DemoResult<()> {
                 };
             }
             "--bench" if args.len() == 1 => {}
-            _ => return Err(io::Error::new(io::ErrorKind::InvalidInput, "Usage: rust-demo [--bench]; worker modes require a server token and valid arguments").into()),
+            _ => {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidInput,
+                    concat!(
+                        "Usage: ",
+                        env!("CARGO_BIN_NAME"),
+                        " [--bench]; worker modes require a server token and valid arguments"
+                    ),
+                )
+                .into());
+            }
         }
     }
 
