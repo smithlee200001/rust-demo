@@ -1,0 +1,8 @@
+[package]
+name = "path-demo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# 每次运行使用独立的临时目录，避免已有文件影响大小写实验。
+tempfile = "3"
